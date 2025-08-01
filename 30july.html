@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+
+    //Rest operator 
+
+    // const test = (...z) => {
+    //     console.log(z);
+    // }
+    // test(1, 2, 3, 4, 5, 6);
+
+    //spread operator
+    
+    function test(word){ 
+        console.log(word.charAt(0).toUpperCase() + word.slice(1, -1) + word.charAt(word.length - 1).toUpperCase()
+    );
+    }
+    test("hello");
+
+
+    
+    </script>
+</body>
+</html>
