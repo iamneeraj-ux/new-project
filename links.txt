@@ -1,5 +1,19 @@
 faceapi
 mockapi.com
 
-plugin=> locomotive
+website: freefrontend.com
 
+plugin=> locomotive
+skiperui
+
+
+git log
+git log --oneline
+git config --global user.name
+git config --global user.email
+git remote -v
+
+
+===////
+
+https://mockapi.io/projects/68a45ed7c123272fb9b26c3e
