@@ -1,0 +1,104 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+</head>
+<body>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Mobile</th>
+                <th>Pin</th>
+                <th width="160"></th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td><input class="form-control"></td>
+                <td><input class="form-control"></td>
+                <td><input class="form-control"></td>
+                <td>
+                    <i class="btn btn-primary bi bi-arrow-up add-up"></i>
+                    <i class="btn btn-primary bi bi-arrow-down add-down"></i>
+                    <i class="btn btn-danger bi bi-trash remove"></i>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- <button>Click</button> -->
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.22.2/dist/sweetalert2.all.min.js"></script>
+
+    <script>
+        $(document).on('click', '.add-down', function(){
+
+            // let x = $(this).parent().parent().clone()
+            // $(this).parent().parent().after(x);
+
+            let x = $(this).parents('tr').clone()
+            $(this).parents('tr').after(x);
+            $(this).parents('tr').next().find('input').val('');
+            $(this).parents('tr').next().find('td:first-child input').focus();
+        });
+
+        $(document).on('click', '.add-up', function(){
+
+            // let x = $(this).parent().parent().clone()
+            // $(this).parent().parent().after(x);
+
+            let x = $(this).parents('tr').clone()
+            $(this).parents('tr').before(x);
+            $(this).parents('tr').prev().find('input').val('');
+            $(this).parents('tr').prev().find('td:first-child input').focus();
+        });
+
+        $(document).on('click', '.remove', function(){
+
+          if($('table tbody').children().length > 1){
+             Swal.fire({
+              title: "Are you sure?",
+              text: "You won't be able to revert this!",
+              icon: "warning",
+              showCancelButton: true,
+              confirmButtonColor: "#3085d6",
+              cancelButtonColor: "#d33",
+              confirmButtonText: "Yes, delete it!"
+          }).then((result) => {
+              if (result.isConfirmed) {
+                Swal.fire({
+                  title: "Deleted!",
+                  text: "Your file has been deleted.",
+                  icon: "success"
+              });
+
+                $(this).parents('tr').remove();
+            }
+        });
+      }
+  })
+
+        $(document).on('blur','table tbody tr:last-child td:nth-child(3) input', function(){
+            let x = $(this).parents('tr').clone()
+            $(this).parents('tr').after(x);
+            $(this).parents('tr').next().find('input').val('');
+            $(this).parents('tr').next().find('td:first-child input').focus();
+        })
+
+        // $(document).on('click','button', function(){
+        //     $('table tbody').html('<tr><td>123</td><td>123</td><td>123</td><td>123</td></tr>')
+        // });
+</script>
+</body>
+</html>

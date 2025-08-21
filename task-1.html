@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        #box{
+            width:100px;
+            height:100px;
+            background-color: blueviolet;
+        }
+        /* li{
+            font-size: 60px;
+            color: transparent;
+            background-image: url(https://media.istockphoto.com/id/517188688/photo/mountain-landscape.jpg?s=1024x1024&w=0&k=20&c=z8_rWaI8x4zApNEEG9DnWlGXyDIXe-OmsAyQ5fGPVV8=);
+            background-clip: text;
+            
+        } */
+        li::marker{
+            content: "😊";
+                
+        }
+    </style>
+</head>
+<body>
+    <!-- <div id="box">
+
+    </div> -->
+
+    <ol type="1">
+        <li>
+            Frontend
+            <ul  type="square">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JS</li>
+                <li>PHP</li>
+            </ul>
+        </li>
+        <li>
+            Backend
+            <ul type="square">
+                <li>Node</li>
+                <li>MongoDB</li>
+                <li>Sql</li>
+                <li>ExpressJs</li>
+            </ul>
+        </li>
+    </ol>
+<!-- 
+    <form id="genderForm">
+        <fieldset>
+            <legend>Choose your gender:</legend>
+
+            <input type="radio" id="male" name="gender" value="male">
+            <label for="male">Male</label><br>
+
+            <input type="radio" id="female" name="gender" value="female">
+            <label for="female">Female</label><br>
+
+            <input type="radio" id="other" name="gender" value="other">
+            <label for="other">Other</label><br>
+        </fieldset>
+
+  <button type="button" onclick="submitGender()">Submit</button>
+</form>
+
+<p id="result"></p> -->
+
+    <script>
+            function submitGender() {
+                const selected = document.querySelector('input[name="gender"]:checked');
+                
+                if (selected) {
+                    document.getElementById('result').textContent = 
+                    `You selected: ${selected.value}`;
+                } else {
+                    alert('Please select your gender');
+                }
+            }
+
+        //  const div = document.getElementById('box');
+        // div.addEventListener('dblclick', event => {
+        //     alert('Double‑clicked!', event);
+        // });
+          
+        //==== example 1 =====//
+
+        // let num = prompt("enter a number");
+        // function checkEvenOrOdd(num){
+        //     if (num % 2 === 0){
+        //         alert(num + " is even");
+        //     }
+        //     else{
+        //         alert(num + " is odd");
+        //     }
+        // }
+        // checkEvenOrOdd(num)
+
+        //==== example 2 =====//
+
+        // let age = prompt("Enter the Age");
+        // function checkAgeEligibility(age){
+        //     if(isNaN(age) || age < 0){
+        //         alert("Please enter the valid age")
+        //     }
+        //     else if (age < 18){
+        //         alert("You are not eligible for vote")
+        //     }
+        //     else{
+        //         alert("You are eligible for vote")
+        //     }
+        // }
+        // checkAgeEligibility(age)
+        
+
+        //==== example 3 =====//
+
+        // let num;
+        // for(num =1; num <= 10; num++){
+        //     document.write(num + "<br>");
+            
+        // }
+
+        //==== example 7 =====//
+
+        // let fact =1;
+        // for (let i =1; i <= 5; i++){
+        //     fact *=i;
+        //     document.write(fact + "<br>");
+        // }
+        
+        //==== example 8 =====//
+
+        // let num;
+        // for(num =2; num <= 20 ; num+=2 ){
+        //     document.write(num + "<br>");
+        // }
+
+        
+
+
+
+    </script>
+</body>
+</html>

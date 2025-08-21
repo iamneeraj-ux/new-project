@@ -1,0 +1,103 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <style>
+        .my-menu{
+            width: 100px;
+            height: 150px;
+            border-radius: 5px;
+            background: #ccc;
+            box-shadow: 10px 10px 15px -10px #000; 
+            position: fixed;
+            top: 0;
+            left: 0;
+            display: none;
+        }
+
+        .my-menu ul{
+            padding: 0;
+        }
+        .my-menu ul li{
+            line-height: 50px;
+            list-style: none;
+            text-align: center;
+            transition: 1s;
+        }
+
+        .my-menu ul li:hover{
+            background: #333;
+            color:#fff;
+            transition: 0.4s;
+        }
+
+        .my-menu ul li:first-child{
+            border-radius: 5px 5px 0 0 ;
+        }
+
+        .my-menu ul li:last-child{
+            border-radius:  0 0 5px 5px;
+        }
+    </style>
+</head>
+<body>
+    <button id="click">Click</button>
+    <button id="click-down">mouse down</button>
+    <button class="secondary-btn">Secondary Button</button>
+
+    <div class="my-menu">
+        <ul>
+            <li>Add</li>
+            <li>Edit</li>
+            <li>Delete</li>
+        </ul>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.22.2/dist/sweetalert2.all.min.js"></script>
+
+    <script>
+        $('#click').click(function(){
+            console.log('click trigger');
+        });
+
+        $('#click-down').mousedown(function(){
+            console.log('click down trigger');
+        });
+
+        $('#click-down').mouseup(function(){
+            console.log('click up trigger');
+        });
+
+        $(document).on('contextmenu', function(e){
+            e.preventDefault();
+
+             console.log(e);
+
+            const W = window.innerWidth;
+            const H = window.innerHeight;
+
+            console.log(W);
+            console.log(H);
+            
+            let top = (H - e.pageY > 150) ? e.pageY : H - 150;
+            let left = (W - e.pageX > 150) ? e.pageX : W - 100;
+
+            $('.my-menu').css({
+                display:'block',
+                left,
+                top
+            });
+            // console.log('Secondary button clicked');
+        });
+    </script>
+</body>
+</html>

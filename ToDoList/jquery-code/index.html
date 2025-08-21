@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>jQuery To‑Do App</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    body { font-family: sans-serif; padding: 2rem; }
+    ul { list-style: none; padding: 0; }
+    li { padding: 0.5rem; border-bottom: 1px solid #ccc; position: relative; }
+    li.done { text-decoration: line-through; color: #888; }
+    .remove-btn { position: absolute; right: 0.5rem; cursor: pointer; color: red; display: none; }
+    li:hover .remove-btn { display: inline; }
+  </style>
+</head>
+<body>
+
+  <h1>To‑Do List</h1>
+  <input type="text" id="todo-input" placeholder="Add a task…" />
+  <button id="add-btn">Add</button>
+
+  <ul id="todo-list"></ul>
+
+  <script src="js/custom.js"></script>
+</body>
+</html>

@@ -1,0 +1,1844 @@
+1. Write a program that determines whether a given number is positive or negative.
+2. Write a program that checks if a number is even or odd.
+3. Write a program to determine the greater of two numbers.
+4. Write a program that transforms a numerical grade to a letter grade (e.g grade 10 should display “A”).
+5. Write a program that calculates the ticket price based on age with the following conditions: age below 12 pay a ticket price of 5, age below 18 pay a ticket price of 10, age below 60 pay a ticket price of 20, age over 60 pay a ticket price of 15.
+6. Write a program that determines if a year is a leap year.
+7. Write a program that calculates a discount based on the purchase amount.Prices equal or over 100 discount have a discount of 20. Prices equal or over 50 have a discount of 10. Otherwise discount is 0
+8. Write a program that greets the user based on the time of day. Display good morning, good afternoon or good evening based on the time of day when you run the code.
+
+
+//Solve these problems by if else
+
+
+// *************************** //
+
+
+
+
+<script>
+	// ✅ Basic Loop Exercises (1–30)
+
+// 1. Print numbers from 1 to 10
+for (let i = 1; i <= 10; i++) console.log(i);
+
+// 2. Print even numbers from 1 to 20
+for (let i = 2; i <= 20; i += 2) console.log(i);
+
+// 3. Print odd numbers from 1 to 20
+for (let i = 1; i <= 20; i += 2) console.log(i);
+
+// 4. Print numbers from 10 to 1 in reverse
+for (let i = 10; i >= 1; i--) console.log(i);
+
+// 5. Print all multiples of 5 up to 100
+for (let i = 5; i <= 100; i += 5) console.log(i);
+
+// 6. Sum of numbers from 1 to 100
+let sum = 0;
+for (let i = 1; i <= 100; i++) sum += i;
+console.log(sum);
+
+// 7. Factorial of a number (5)
+let fact = 1;
+for (let i = 1; i <= 5; i++) fact *= i;
+console.log(fact);
+
+// 8. First 10 square numbers
+for (let i = 1; i <= 10; i++) console.log(i * i);
+
+// 9. First 10 cube numbers
+for (let i = 1; i <= 10; i++) console.log(i ** 3);
+
+// 10. Sum of even numbers between 1 and 50
+let evenSum = 0;
+for (let i = 2; i <= 50; i += 2) evenSum += i;
+console.log(evenSum);
+
+// 11. Product of numbers from 1 to 10
+let product = 1;
+for (let i = 1; i <= 10; i++) product *= i;
+console.log(product);
+
+// 12. Print each character of a string
+let str = "hello";
+for (let char of str) console.log(char);
+
+// 13. Count vowels in a string
+let count = 0;
+for (let ch of str) if ("aeiou".includes(ch)) count++;
+console.log(count);
+
+// 14. Reverse a string
+let rev = "";
+for (let i = str.length - 1; i >= 0; i--) rev += str[i];
+console.log(rev);
+
+// 15. Print elements of an array
+let arr = [1, 2, 3, 4];
+for (let i = 0; i < arr.length; i++) console.log(arr[i]);
+
+// 16. Find the largest number in an array
+let max = arr[0];
+for (let i of arr) if (i > max) max = i;
+console.log(max);
+
+// 17. Find the smallest number in an array
+let min = arr[0];
+for (let i of arr) if (i < min) min = i;
+console.log(min);
+
+// 18. Average of numbers in array
+let total = 0;
+for (let i of arr) total += i;
+console.log(total / arr.length);
+
+// 19. Count how many times 2 appears
+let freq = 0;
+for (let i of arr) if (i === 2) freq++;
+console.log(freq);
+
+// 20. Sum of array
+let sumArr = 0;
+for (let i of arr) sumArr += i;
+console.log(sumArr);
+
+// 21. Print “Hello” 5 times
+for (let i = 0; i < 5; i++) console.log("Hello");
+
+// 22. Multiplication table of 2
+for (let i = 1; i <= 10; i++) console.log(2 x ${i} = ${2 * i});
+
+// 23. Pattern of * from 1 to 5
+for (let i = 1; i <= 5; i++) console.log("*".repeat(i));
+
+// 24. Numbers from 1 to 100 divisible by 3 or 5
+for (let i = 1; i <= 100; i++) if (i % 3 === 0 || i % 5 === 0) console.log(i);
+
+// 25. First 20 Fibonacci numbers
+let a = 0, b = 1;
+for (let i = 0; i < 20; i++) {
+  console.log(a);
+  [a, b] = [b, a + b];
+}
+
+// 26. Check if number is prime
+let num = 29, isPrime = true;
+for (let i = 2; i <= Math.sqrt(num); i++) if (num % i === 0) isPrime = false;
+console.log(isPrime);
+
+// 27. Check if number is palindrome
+num = 121; let original = num, reversed = 0;
+while (num > 0) {
+  reversed = reversed * 10 + num % 10;
+  num = Math.floor(num / 10);
+}
+console.log(reversed === original);
+
+// 28. While loop to print 1–10
+let i = 1;
+while (i <= 10) console.log(i++);
+
+// 29. Do...while loop to print 1–10
+i = 1;
+do {
+  console.log(i);
+  i++;
+} while (i <= 10);
+
+// 30. Loop through object using for...in
+let obj = { a: 1, b: 2, c: 3 };
+for (let key in obj) console.log(${key}: ${obj[key]});
+
+
+// ✅ Intermediate Loop Challenges (31–60)
+
+// 31. Loop through a nested array
+let nested = [[1, 2], [3, 4]];
+for (let sub of nested) for (let el of sub) console.log(el);
+
+// 32. Flatten 2D array to 1D
+let flat = [];
+for (let sub of nested) for (let el of sub) flat.push(el);
+console.log(flat);
+
+// 33. Count consonants in a string
+str = "hello";
+let consonants = 0;
+for (let ch of str) if (!"aeiou".includes(ch) && /[a-z]/.test(ch)) consonants++;
+console.log(consonants);
+
+// 34. Find all palindromes in array
+let words = ["madam", "hello", "racecar"];
+let palindromes = [];
+for (let w of words) if (w === w.split('').reverse().join('')) palindromes.push(w);
+console.log(palindromes);
+
+// 35. Remove duplicates from array
+let dupArr = [1, 2, 2, 3, 3];
+let unique = [];
+for (let i of dupArr) if (!unique.includes(i)) unique.push(i);
+console.log(unique);
+
+// 36. Pyramid of stars
+for (let i = 1; i <= 5; i++) console.log(" ".repeat(5 - i) + "*".repeat(2 * i - 1));
+
+// 37. Inverted pyramid
+for (let i = 5; i >= 1; i--) console.log(" ".repeat(5 - i) + "*".repeat(2 * i - 1));
+
+// 38. Hollow square
+for (let i = 0; i < 5; i++) {
+  let line = "";
+  for (let j = 0; j < 5; j++) line += (i === 0 || i === 4 || j === 0 || j === 4) ? "*" : " ";
+  console.log(line);
+}
+
+// 39. GCD of 2 numbers
+let x = 20, y = 30;
+while (y !== 0) [x, y] = [y, x % y];
+console.log(x);
+
+// 40. All prime numbers 1–100
+for (let n = 2; n <= 100; n++) {
+  let prime = true;
+  for (let j = 2; j <= Math.sqrt(n); j++) if (n % j === 0) prime = false;
+  if (prime) console.log(n);
+}
+
+// 41. Number triangle
+for (let i = 1; i <= 5; i++) console.log([...Array(i).keys()].map(x => x + 1).join(""));
+
+// 42. Reverse a string with loop
+str = "example";
+rev = "";
+for (let i = str.length - 1; i >= 0; i--) rev += str[i];
+console.log(rev);
+
+// 43. Capitalize strings in array
+let strings = ["one", "two"];
+for (let i = 0; i < strings.length; i++) strings[i] = strings[i].toUpperCase();
+console.log(strings);
+
+// 44. Merge two arrays
+let a1 = [1, 2], a2 = [3, 4], merged = [];
+for (let i of a1) merged.push(i);
+for (let i of a2) merged.push(i);
+console.log(merged);
+
+// 45. Filter negatives
+let nums = [1, -2, 3, -4];
+let pos = [];
+for (let n of nums) if (n >= 0) pos.push(n);
+console.log(pos);
+
+// 46. Sum of positive numbers
+let posSum = 0;
+for (let n of nums) if (n >= 0) posSum += n;
+console.log(posSum);
+
+// 47. Frequency of letters
+let text = "banana";
+let freqMap = {};
+for (let ch of text) freqMap[ch] = (freqMap[ch] || 0) + 1;
+console.log(freqMap);
+
+// 48. Print names from array of objects
+let users = [{name: "Alice"}, {name: "Bob"}];
+for (let user of users) console.log(user.name);
+
+// 49. Bubble sort
+let sortArr = [5, 3, 8, 2];
+for (let i = 0; i < sortArr.length; i++) {
+  for (let j = 0; j < sortArr.length - i - 1; j++) {
+    if (sortArr[j] > sortArr[j + 1]) [sortArr[j], sortArr[j + 1]] = [sortArr[j + 1], sortArr[j]];
+  }
+}
+console.log(sortArr);
+
+// 50. Create object from two arrays
+let keys = ["a", "b"], values = [1, 2], obj2 = {};
+for (let i = 0; i < keys.length; i++) obj2[keys[i]] = values[i];
+console.log(obj2);
+
+// 51. Second largest number
+let secArr = [10, 20, 30, 40];
+let largest = -Infinity, second = -Infinity;
+for (let n of secArr) {
+  if (n > largest) [second, largest] = [largest, n];
+  else if (n > second && n !== largest) second = n;
+}
+console.log(second);
+
+// 52. Rotate left by n
+let rotArr = [1, 2, 3, 4, 5], n = 2;
+for (let i = 0; i < n; i++) rotArr.push(rotArr.shift());
+console.log(rotArr);
+
+// 53. Rotate right by n
+rotArr = [1, 2, 3, 4, 5];
+for (let i = 0; i < n; i++) rotArr.unshift(rotArr.pop());
+console.log(rotArr);
+
+// 54. Anagram check
+let str1 = "listen", str2 = "silent";
+let isAnagram = str1.split('').sort().join('') === str2.split('').sort().join('');
+console.log(isAnagram);
+
+// 55. Remove vowels
+str = "hello world";
+let noVowel = "";
+for (let ch of str) if (!"aeiouAEIOU".includes(ch)) noVowel += ch;
+console.log(noVowel);
+
+// 56. Replace spaces with dashes
+let dashed = "";
+for (let ch of str) dashed += (ch === ' ') ? '-' : ch;
+console.log(dashed);
+
+// 57. Count digits in a number
+let digitNum = 123456, digitCount = 0;
+while (digitNum > 0) {
+  digitCount++;
+  digitNum = Math.floor(digitNum / 10);
+}
+console.log(digitCount);
+
+// 58. Title case
+let sentence = "hello world";
+let title = sentence.split(" ").map(w => w[0].toUpperCase() + w.slice(1)).join(" ");
+console.log(title);
+
+// 59. Power using loop
+let base = 2, exp = 3, power = 1;
+for (let i = 0; i < exp; i++) power *= base;
+console.log(power);
+
+// 60. Longest word in string
+sentence = "The quick brown fox";
+let longest = "";
+for (let w of sentence.split(" ")) if (w.length > longest.length) longest = w;
+console.log(longest);
+
+// Continue with Advanced (61–100)...
+</script>
+
+
+// ******************************//
+
+<script>
+// let duration = prompt('Enter duration in seconds');
+let duration = 36620;
+
+const SECONDS_IN_MINUTE = 60;
+const SECONDS_IN_HOUR = SECONDS_IN_MINUTE * 60;
+const SECONDS_IN_DAY = SECONDS_IN_HOUR * 24 ;
+
+let day = singleDigitWithZero(duration / SECONDS_IN_DAY);
+let hours = singleDigitWithZero((duration % SECONDS_IN_DAY) / SECONDS_IN_HOUR);
+let minutes = singleDigitWithZero(((duration % SECONDS_IN_DAY) % SECONDS_IN_HOUR) / SECONDS_IN_MINUTE);
+let seconds = singleDigitWithZero(duration % SECONDS_IN_DAY % SECONDS_IN_HOUR % SECONDS_IN_MINUTE);
+
+function singleDigitWithZero(digit){
+    digit = parseInt(digit);
+    return (digit > 9) ? digit  : '0' + digit;
+}
+// day = singleDigitWithZero(day);
+// hours = (hours > 9) ? hours  : '0' + hours;
+// minutes = (minutes > 9) ? minutes  : '0' + minutes;
+// seconds = (seconds > 9) ? seconds  : '0' + seconds;
+
+console.log(day+':'+hours+':'+minutes+':'+seconds);
+
+// ===========================
+let n = '1231';
+
+if(n[0] == n[1] || n[0] == n[2] || n[0] == n[3]){
+  console.log('Duplicate');
+}else{
+  console.log('unique');
+}
+
+</script>
+
+
+//******************************* *//
+
+
+
+<script>
+  // function calling before declaration function code
+  // because of function calling at run time
+  test();
+
+  // function declaration -> load in memory at compile time
+  function test(){
+    console.log('A');
+  }
+</script>
+
+https://jsstarpattern.onrender.com/
+
+
+
+// ************************* //
+
+
+<script>
+    let n = prompt('Think a number');
+
+    let result = 'Loss';
+
+    for (let i = 1; i <= 10; i++) {
+        if(prompt('Guess a number') == n){
+            result = 'Win';
+            break;
+        }
+    }
+
+    alert(result);
+</script>
+
+
+// *************** //
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let user = {
+            firstName: "Ilya",
+            sayHi: () => alert(this.firstName),
+            sayHi2 : function(){
+                alert(this.firstName)
+            }
+        };
+
+        // user.sayHi();
+
+        let teacher2 = {
+            name:'Amit',
+            course:"PHP",
+            getName(){
+                console.log(this.name);
+                return this;
+            },
+            getCourse(){
+                console.log(this.course);
+                return this;
+            }
+        };
+        let x = teacher2.getCourse().getName().getCourse();
+
+        console.log(x === teacher2);
+
+        let a = {};
+        let b = {};
+
+        console.log(a == b);
+
+    </script>
+</body>
+
+</html>
+
+
+
+// ***************************** //
+
+// 24/05/2025
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HTML + JS</title>
+    <style>
+        #box{
+            width:200px;
+            height: 200px;
+            background: #c04;
+            margin: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div id="box"></div>
+
+    <button>Hide</button>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- <script src="script.js"></script> -->
+
+    <script>
+        // $('#hide').click(function(){
+//  $('#box').hide(5000);
+// });
+
+// $('#show').click(function(){
+//  $('#box').show(5000);
+// });
+
+// $('button').click(function(){
+//  let x = $(this)
+//  console.log(x);
+//  if(x.text() == 'Hide'){
+//      $('div').hide(5000,function(){
+//          x.text('Show'); 
+//      });
+//  }else{
+
+//  }
+// });
+
+
+$('button').click(function(){
+    let x = $(this).text() // get
+    if(x.toLowerCase() == 'hide'){
+        $('div').fadeTo(1000, 0.5, () => $(this).text('Show'));
+    }else{
+        $('div').fadeTo(3000, 1, () => $(this).text('Hide'));
+    }
+});
+    </script>
+</body>
+</html>
+
+
+
+// **************************** //
+
+
+.hide()
+.show()
+.toggle()
+.fadeIn()
+.fadeOut()
+.fadeToggle()
+.fadeTo()
+.slideDown()
+.slideUp()
+.slideToggle() 
+
+
+// ************************** //
+25/06/2025
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HTML + JS</title>
+    <style>
+        .box{
+            width:400px;
+            height: 200px;
+            background: #c04;
+            margin: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h3>From</h3>
+    <div class="box" id="from" contenteditable=true>
+        <ul>
+            <li>Apple</li>
+            <li>Banana</li>
+            <li>Mango</li>
+        </ul>
+    </div>
+    <h3>To</h3>
+    <div class="box" id=to>
+        <ul> <li>Apple</li> <li>Banana</li> <li>Mango</li><li>ajsba kbs</li><li>ajsbh ajhbs</li><li>ajsb kn</li> </ul>
+    </div>
+
+    <button>Copy</button>
+
+    <!-- <h1>&trade; &copy; &phone; &star; &gt; &lt;</h1> -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- <script src="script.js"></script> -->
+    <script>
+        $('button').click(function(){
+    let str = $('#from').html();  // getter / read
+
+    console.log(str)
+
+    // obj.text() 
+    // when we get text from .text() method 
+    // if content with html tags than .text() is remove all html tags 
+    // and get only plain text
+
+    // obj.html() 
+    // when we get content from .html() method 
+    // than .html() content with html tags
+
+    $('#to').text(str); // setter / write
+
+    // obj.text('...')
+    // if we set content with html tags 
+    // but .text('....') first contevrt into html entities than write content
+
+    // obj.html('...')
+    // if we set content with html tags 
+    // .html('....') set all content and render it
+
+})
+    </script>
+</body>
+</html>
+
+
+
+
+// ************************ //
+
+
+// 26/06/2025
+ 
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HTML + JS</title>
+</head>
+<body>
+    <button>Click</button>
+    <button>Save</button>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        // Prefer any one for a requirement
+// SRC / load time DOM
+$('button').click(function(){
+    $(this).after('<button>Added by click</button>');
+});
+
+// above this code is bind only load time DOM elements
+
+// -------------------------------------------------------
+// Updated/Run time and load time DOM both
+$(document).on('click','button',function(){
+    $(this).after('<button>Added by click</button>');
+});
+    </script>
+</body>
+</html>
+
+
+index.html
+====================================
+<base href="file:///D:/my-htdocs/batches/1-pm-may-2025/base-url/">
+<h1>Index</h1>
+
+<a href="index.html">Index</a>
+<a href="a/a.html">A</a>
+<a href="b/c/b.html">B</a>
+
+
+a.html
+============================
+<base href="file:///D:/my-htdocs/batches/1-pm-may-2025/base-url/">
+
+<h1>A File</h1>
+
+<a href="index.html">Index</a>
+<a href="a/a.html">A</a>
+<a href="b/c/b.html">B</a>
+
+<!-- <a href="../index.html">Index</a>
+<a href="a.html">A</a>
+<a href="../b/c/b.html">B</a> -->
+
+
+<!-- <a href="file:///D:/my-htdocs/batches/1-pm-may-2025/base-url/index.html">Index</a>
+<a href="file:///D:/my-htdocs/batches/1-pm-may-2025/base-url/a/a.html">A</a>
+<a href="file:///D:/my-htdocs/batches/1-pm-may-2025/base-url/b/c/b.html">B</a> -->
+
+
+
+b.html
+========================
+<base href="file:///D:/my-htdocs/batches/1-pm-may-2025/base-url/">
+
+<h1>B File</h1>
+
+<a href="index.html">Index</a>
+<a href="a/a.html">A</a>
+<a href="b/c/b.html">B</a>
+
+<!-- <a href="../../index.html">Index</a>
+<a href="../../a/a.html">A</a>
+<a href="b.html">B</a>
+ -->
+
+<!-- <a href="file:///D:/my-htdocs/batches/1-pm-may-2025/base-url/index.html">Index</a>
+<a href="file:///D:/my-htdocs/batches/1-pm-may-2025/base-url/a/a.html">A</a>
+<a href="file:///D:/my-htdocs/batches/1-pm-may-2025/base-url/b/c/b.html">B</a> -->
+
+
+
+// *********************************** //
+
+
+TECHNOSTERS TECHNOLOGIES 
+
+Questions 
+1. Even or Odd
+Question: Write a function that checks if a number is even or odd.
+ðŸ”¹ Hint: Use the modulo operator (%) and if-else.
+
+2. Check Age Eligibility
+Question: Write a function that checks if a person is eligible to vote (age â‰¥ 18).
+ðŸ”¹ Hint: Use an if-else condition.
+
+3. Print Numbers 1 to 10
+Question: Use a loop to print numbers from 1 to 10.
+ðŸ”¹ Hint: Use a for loop.
+
+4. Sum of Numbers
+Question: Write a function that returns the sum of numbers from 1 to n.
+ðŸ”¹ Hint: Use a loop and a variable to store the total.
+
+5. Find Maximum of Two Numbers
+Question: Write a function that takes two numbers and returns the larger one.
+ðŸ”¹ Hint: Use if-else to compare values.
+
+6. Check Number Sign
+Question: Write a function that checks if a number is positive, negative, or zero.
+ðŸ”¹ Hint: Use if, else if, and else.
+
+7. Factorial Function
+Question: Write a function to find the factorial of a number n.
+ðŸ”¹ Hint: Use a loop and multiply values.
+
+8. Print Even Numbers from 1 to 20
+Question: Print all even numbers between 1 and 20.
+ðŸ”¹ Hint: Use a loop and check if number is divisible by 2.
+
+9. Count Vowels in a Word
+Question: Write a function that counts how many vowels are in a string.
+ðŸ”¹ Hint: Use a loop to go through each character and check if itâ€™s a vowel.
+
+10. Simple Calculator
+Question: Create a function that takes two numbers and an operator (+, -, *, /), and returns the result.
+ðŸ”¹ Hint: Use if-else to handle different operations.
+
+
+
+// ************************** //
+
+//28 june 
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HTML + JS</title>
+    <style>
+        div{
+            width: 300px;
+            height: 300px;
+            background: #c04;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div contenteditable><h3>Default Content</h3></div>
+
+    <hr>
+    <input type="" name="">
+    <button>Click</button>
+
+    <!-- <hr>
+    <form id="my-form">
+        <input type="" name="name" value="Rohit">
+        
+
+        <input type=submit title  value="Save my changes">
+        
+    </form>
+
+    <input type="reset" value="Reset" form="my-form">
+
+    <hr>
+    <input type="" name="">
+    <input type="" name="">
+    <input type="" name="">
+    <input type="" name="" readonly tabindex="-1">
+    <input type="" name="" readonly tabindex="-1">
+    <input type="" name="" readonly tabindex="-1">
+    <input type="submit">
+
+    <hr>
+    <input type="" name="" tabindex="1">
+    <input type="" name="" tabindex="5">
+    <br>
+    <input type="" name="" tabindex="2">
+    <input type="" name="" tabindex="6">
+    <br>
+    <input type="" name="" tabindex="3">
+    <input type="" name="" tabindex="7">
+    <br>
+    <input type="" name="" tabindex="4">
+    <input type="" name="" tabindex="8">
+    <br> -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        // .after()
+// .before()
+// .append()
+// .prepend()
+
+$(document).on('click', 'button', function(){
+
+    let x = $('input').val();  
+    // if you get form field's value
+    // then use .val() without value/parameter
+    if(x != ''){
+        console.log(x)  
+        // if you set form field's value
+        // then use .val('...') with value/parameter
+        $('input').val('');
+
+        $('div').append(x);
+        // append is use to add new content after existing content inside targated element
+
+        $('div').prepend(x);
+        // prepend is use to add new content before existing content inside targated element
+
+        $('div').after(x);
+        // after is use to add new content after targated element
+
+        $('div').before(x);
+        // before is use to add new content before targated element
+
+
+    }
+    
+    
+})
+    </script>
+</body>
+</html>
+
+
+// 30 june
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HTML + JS</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        .thumbnails img{
+            width: calc(calc(100% / 9) - 20px);
+            margin: 10px;
+            box-sizing: border-box;
+        }
+
+        .main{
+            margin: auto;
+            width: 512px;
+        }
+
+        .current{
+            border:2px solid #000;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="main"></div>
+
+    <div class="thumbnails"></div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        let allSrc = '';
+        for(let i = 6; i <= 14; i++){
+            allSrc += <img src='images/${i}.jpg'>;
+
+            // setTimeout(function(){
+            //     $('.thumbnails').append(<img src='images/${i}.jpg'>);    
+            // }, i * 500);
+            
+        }
+
+        $('.thumbnails').html(allSrc);
+
+        $('.main').html(<img src='${$('.thumbnails img:first-child').addClass('current').attr('src')}'>);
+
+        let current = $('.current');
+        $(document).on('click','.thumbnails img:not(.current)', function(){
+            current.removeClass('current');
+            current = $(this).addClass('current');
+            let src = current.attr('src');
+            // get attribute's value
+
+            $('.main img').fadeOut(300,function(){
+                $('.main img').attr('src', src).fadeIn(300);
+                // set attribute's value
+            });
+        })
+    </script>
+</body>
+</html>
+
+
+// 1 july
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HTML + JS</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        .thumbnails img{
+            width: calc(100% / 9 - 20px);
+            margin: 10px;
+            box-sizing: border-box;
+        }
+
+        .main{
+            margin: auto;
+            width: 512px;
+        }
+
+        .current{
+            border:2px solid #000;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="main"></div>
+    <button id="prev">Prev</button>
+    <button id="next">Next</button>
+
+
+    <div class="thumbnails"></div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        let allSrc = '';
+        for(let i = 6; i <= 14; i++){
+            allSrc += <img src='images/${i}.jpg'>;
+
+            // setTimeout(function(){
+            //     $('.thumbnails').append(<img src='images/${i}.jpg'>);    
+            // }, i * 500);
+            
+        }
+
+        $('.thumbnails').html(allSrc);
+
+        $('.main').html(<img src='${$('.thumbnails img:first-child').addClass('current').attr('src')}'>);    
+        
+
+        let current = $('.current');
+        let mainImg = $('.main img');
+        let move = 0;
+        $(document).on('click','.thumbnails img:not(.current)', function(){
+            current.removeClass('current');
+            current = $(this).addClass('current');
+            let src = current.attr('src');
+            move = current.index();
+            // get attribute's value
+
+            $('.main img').fadeOut(300,function(){
+                mainImg.attr('src', src).fadeIn(300);
+                // set attribute's value
+            });
+        })
+
+        let itemsCount = $('.thumbnails').children().length - 1;
+        // console.log(itemsCount);
+        $(document).on('click','#next', function(){
+
+            if(move++ < itemsCount){
+                current = current.removeClass('current').next().addClass('current');
+                mainImg.attr('src', current.attr('src'))
+            }else{
+                current = current.removeClass('current').parent().find('img:first-child').addClass('current');
+                mainImg.attr('src', current.attr('src'))
+                move = 0;
+            }
+            
+        });
+
+        $(document).on('click','#prev', function(){
+            if(move-- > 0){
+                current = current.removeClass('current').prev().addClass('current');
+                mainImg.attr('src', current.attr('src'))
+            }else{
+                current = current.removeClass('current').parent().find('img:last-child').addClass('current');
+                mainImg.attr('src', current.attr('src'))
+                move = itemsCount;
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+
+// 2 july
+
+
+<style>
+   
+    a, h1, div{
+        background: #ccc;
+        height: 100px;
+    }
+
+    a{
+        display: block;
+    }
+</style>
+<div style="width: auto; margin: 10px 100px;">1234</div>
+<div style="width: 100%; margin: 10px 100px;">1234</div>
+<a style="width:300px">1235</a>
+
+
+/*==*/
+
+<input type="" name="" size="200">
+    <h2></h2>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        // $(document).on('keyup','input',function(){
+        //     let x = $(this).val();
+        //     $('h2').html(x);
+        // });
+
+        // $(document).on('keydown','input',function(){
+        //     let x = $(this).val();
+        //     $('h2').html(x);
+        // });
+
+        // $(document).on('keypress','input',function(){
+        //     let x = $(this).val();
+        //     $('h2').html(x);
+        // });
+    </script>
+
+
+/*==*/
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HTML + JS</title>
+    <style>
+
+        .current{
+            background: #0f0;
+        }
+       
+    </style>
+</head>
+<body>
+
+    <table width="100%" border=""></table>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+
+        let R = 10;
+        let C = 10;
+        let rows = '';
+        for(let r = 1; r <= R; r++){
+            rows += '<tr>';
+            for(let c = 1; c <= C; c++){
+                rows += <td>R${r}, C${c}</td>;
+            }
+            rows += '</tr>';
+        }
+
+        $('table').html(rows);
+        let current = $('table tr:first-child td:first-child').addClass('current');
+
+        console.log(current);
+
+
+        $(document).on('keyup', function(e){
+            if(e.key == 'ArrowRight'){
+                current = current.removeClass('current').next().addClass('current');
+            }else if(e.key == 'ArrowLeft'){
+                current = current.removeClass('current').prev().addClass('current');
+            }else if(e.key == 'ArrowUp'){
+                
+            }else if(e.key == 'ArrowDown'){
+                  
+            }
+        });
+
+    </script>
+</body>
+</html>
+
+
+/*==*/
+
+
+// 3 july
+
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+</head>
+<body>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Mobile</th>
+                <th>Pin</th>
+                <th width="160"></th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td><input class="form-control"></td>
+                <td><input class="form-control"></td>
+                <td><input class="form-control"></td>
+                <td>
+                    <i class="btn btn-primary bi bi-arrow-up add-up"></i>
+                    <i class="btn btn-primary bi bi-arrow-down add-down"></i>
+                    <i class="btn btn-danger bi bi-trash remove"></i>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <button>Click</button>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.22.2/dist/sweetalert2.all.min.js"></script>
+
+    <script>
+        $(document).on('click', '.add-down', function(){
+
+            // let x = $(this).parent().parent().clone()
+            // $(this).parent().parent().after(x);
+
+            let x = $(this).parents('tr').clone()
+            $(this).parents('tr').after(x);
+            $(this).parents('tr').next().find('input').val('');
+            $(this).parents('tr').next().find('td:first-child input').focus();
+        });
+
+        $(document).on('click', '.add-up', function(){
+
+            // let x = $(this).parent().parent().clone()
+            // $(this).parent().parent().after(x);
+
+            let x = $(this).parents('tr').clone()
+            $(this).parents('tr').before(x);
+            $(this).parents('tr').prev().find('input').val('');
+            $(this).parents('tr').prev().find('td:first-child input').focus();
+        });
+
+        $(document).on('click', '.remove', function(){
+
+          if($('table tbody').children().length > 1){
+             Swal.fire({
+              title: "Are you sure?",
+              text: "You won't be able to revert this!",
+              icon: "warning",
+              showCancelButton: true,
+              confirmButtonColor: "#3085d6",
+              cancelButtonColor: "#d33",
+              confirmButtonText: "Yes, delete it!"
+          }).then((result) => {
+              if (result.isConfirmed) {
+                Swal.fire({
+                  title: "Deleted!",
+                  text: "Your file has been deleted.",
+                  icon: "success"
+              });
+
+                $(this).parents('tr').remove();
+            }
+        });
+      }
+  })
+
+        $(document).on('blur','table tbody tr:last-child td:nth-child(3) input', function(){
+            let x = $(this).parents('tr').clone()
+            $(this).parents('tr').after(x);
+            $(this).parents('tr').next().find('input').val('');
+            $(this).parents('tr').next().find('td:first-child input').focus();
+        })
+
+        // $(document).on('click','button', function(){ 
+        //     $('table tbody').html('<tr><td>123</td><td>123</td><td>123</td><td>123</td></tr>')
+        // });
+</script>
+</body>
+</html>
+
+
+// 4 july
+
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+</head>
+<body>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th></th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td><input class="form-control"></td>
+                <td><button class="btn btn-primary delete">Delete</button></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <button id="new-row">Add New</button>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.22.2/dist/sweetalert2.all.min.js"></script>
+
+    <script>
+        $(document).on('click','#new-row', function(){
+            $('table tbody').append(`<tr>
+                <td>1</td>
+                <td><input class="form-control"></td>
+                <td><button class="btn btn-primary delete">Delete</button></td>
+            </tr>`);
+            sr();
+            
+        });
+
+        $(document).on('click','.delete', function(){
+            $(this).parents('tr').remove();
+            sr();
+        })
+
+        function sr(){
+            let rows = $('table tbody').children().length;
+
+            for(let i = 1; i <= rows; i++){
+                $(table tbody tr:nth-child(${i}) td:first-child).html(i)
+            }
+        }
+    </script>
+</body>
+</html>
+
+
+
+/* ===== */
+
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+</head>
+<body>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Mobile</th>
+                <th>Pin</th>
+                <th width="160"></th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td><input class="form-control"></td>
+                <td><input class="form-control"></td>
+                <td><input class="form-control"></td>
+                <td>
+                    <i class="btn btn-primary bi bi-arrow-up add-up"></i>
+                    <i class="btn btn-primary bi bi-arrow-down add-down"></i>
+                    <i class="btn btn-danger bi bi-trash remove"></i>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <button>Click</button>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.22.2/dist/sweetalert2.all.min.js"></script>
+
+    <script>
+        $(document).on('click', '.add-down', function(){
+
+            // let x = $(this).parent().parent().clone()
+            // $(this).parent().parent().after(x);
+
+            let x = $(this).parents('tr').clone()
+            $(this).parents('tr').after(x);
+            $(this).parents('tr').next().find('input').val('');
+            $(this).parents('tr').next().find('td:first-child input').focus();
+        });
+
+        $(document).on('click', '.add-up', function(){
+
+            // let x = $(this).parent().parent().clone()
+            // $(this).parent().parent().after(x);
+
+            let x = $(this).parents('tr').clone()
+            $(this).parents('tr').before(x);
+            $(this).parents('tr').prev().find('input').val('');
+            $(this).parents('tr').prev().find('td:first-child input').focus();
+        });
+
+        $(document).on('click', '.remove', function(){
+
+          if($('table tbody').children().length > 1){
+             Swal.fire({
+              title: "Are you sure?",
+              text: "You won't be able to revert this!",
+              icon: "warning",
+              showCancelButton: true,
+              confirmButtonColor: "#3085d6",
+              cancelButtonColor: "#d33",
+              confirmButtonText: "Yes, delete it!"
+          }).then((result) => {
+              if (result.isConfirmed) {
+                Swal.fire({
+                  title: "Deleted!",
+                  text: "Your file has been deleted.",
+                  icon: "success"
+              });
+
+                $(this).parents('tr').remove();
+            }
+        });
+      }
+  })
+
+        $(document).on('blur','table tbody tr:last-child td:nth-child(3) input', function(){
+            let x = $(this).parents('tr').clone()
+            $(this).parents('tr').after(x);
+            $(this).parents('tr').next().find('input').val('');
+            $(this).parents('tr').next().find('td:first-child input').focus();
+        })
+
+        $(document).on('click','button', function(){
+            $('table tbody').html('<tr><td>123</td><td>123</td><td>123</td><td>123</td></tr>')
+        });
+</script>
+</body>
+</html>
+
+/****====****/
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <style>
+        .my-menu{
+            width: 100px;
+            height: 150px;
+            border-radius: 5px;
+            background: #ccc;
+            box-shadow: 10px 10px 15px -10px #000;
+            /overflow: hidden;/
+            position: fixed;
+            top: 0;
+            left: 0;
+            display: none;
+        }
+
+        .my-menu ul{
+            padding: 0;
+        }
+        .my-menu ul li{
+            line-height: 50px;
+            list-style: none;
+            text-align: center;
+            transition: 1s;
+        }
+
+        .my-menu ul li:hover{
+            background: #333;
+            color:#fff;
+            transition: 0.4s;
+        }
+
+        .my-menu ul li:first-child{
+            border-radius: 5px 5px 0 0 ;
+        }
+
+        .my-menu ul li:last-child{
+            border-radius:  0 0 5px 5px;
+        }
+    </style>
+</head>
+<body>
+    <button id="click">Click</button>
+    <button id="click-down">mouse down</button>
+    <button class="secondary-btn">Secondary Button</button>
+
+    <div class="my-menu">
+        <ul>
+            <li>Add</li>
+            <li>Edit</li>
+            <li>Delete</li>
+        </ul>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.22.2/dist/sweetalert2.all.min.js"></script>
+
+    <script>
+        $('#click').click(function(){
+            console.log('click trigger');
+        });
+
+        $('#click-down').mousedown(function(){
+            console.log('click down trigger');
+        });
+
+        $('#click-down').mouseup(function(){
+            console.log('click up trigger');
+        });
+
+        $(document).on('contextmenu', function(e){
+            e.preventDefault();
+
+            // console.log(e);
+
+            const W = window.innerWidth;
+            const H = window.innerHeight;
+            
+            let top = (H - e.pageY > 150) ? e.pageY : H - 150;
+            let left = (W - e.pageX > 150) ? e.pageX : W - 100;
+
+            $('.my-menu').css({
+                display:'block',
+                left,
+                top
+            });
+            // console.log('Secondary button clicked');
+        });
+    </script>
+</body>
+</html>
+
+// 7 july
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <style>
+        div{
+            border:2px solid #000;
+            box-sizing: border-box;
+            position: fixed;
+            border-radius: 100%;
+        }
+    </style>
+</head>
+<body>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.22.2/dist/sweetalert2.all.min.js"></script>
+
+    <script>
+        let leftStart;
+        let topStart;
+        let sr = 1;
+
+        let box;
+
+        $(document).on('mousedown',function(e){
+            leftStart = e.pageX;
+            topStart = e.pageY;
+            $('body').append(<div id="box-${sr}" style="left:${leftStart}px; top:${topStart}px"></div>);
+            box = $(#box-${sr});
+            console.log(x);
+        });
+
+        $(document).on('mousemove', function(e){
+            // console.log(e);
+
+            let width = e.pageX - leftStart;
+            let height = e.pageY - topStart;
+            let left;
+            let top;
+
+            if(width < 0){
+                width = Math.abs(width);
+                left = leftStart - width
+            }
+
+            if(height < 0){
+                height = Math.abs(height);
+                top = topStart - height
+            }
+
+            box.css({
+                width, 
+                height,
+                top,
+                left
+            });
+        })
+
+        $(document).on('mouseup',function(e){
+            sr++;
+            box = null;
+        })
+    </script>
+</body>
+</html>
+
+
+// 8 July 
+
+
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Media</title>
+
+	<style>
+		h1{
+			color:red;
+		}
+
+		@media (min-width: 600px){
+			h1{
+				color:blue;
+			}
+		}
+
+		@media (min-width: 800px) and (max-width: 900px){
+			h1{
+				color:green;
+			}
+		}
+
+		@media print{
+			h1{
+				color: black;
+				text-align: center;
+			}
+		}
+
+		div{
+			width: 200px;
+			height: 200px;
+			background: #ccc;
+			margin: 100px;
+			transition: 1s;
+		}
+
+		div:hover{
+			box-shadow: 0 0 0 5px #000, 0 0 0 10px #f00, 0 0 0 15px #ff0;
+		}
+	</style>
+</head>
+<body>
+	<h1>Hello</h1>
+
+	<div></div>
+</body>
+</html>
+
+
+
+
+/***== ***/
+
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <style>
+        div{
+            border:2px solid #000;
+            box-sizing: border-box;
+            position: fixed;
+        }
+
+        .circle{
+            border-radius: 100%;
+        }
+
+        .toolbar{
+            width: 100%;
+            height: 100px;
+            background: #ddd;
+        }
+
+        .drawing{
+            width: 100%;
+            height: calc(100vh - 100px);
+        }
+    </style>
+</head>
+<body>
+
+    <section class="toolbar">
+        <select id="shape">
+            <option>Circle</option>
+            <option>Rectangle</option>
+        </select>
+
+
+
+        <input type="color" id="border-color">
+        <input type="color" id="bg-color" value="#ffffff">
+    </section>
+
+    <section class="drawing">
+        
+    </section>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.22.2/dist/sweetalert2.all.min.js"></script>
+
+    <script>
+        let leftStart;
+        let topStart;
+        let sr = 1;
+
+        let borderColor = '#000000';
+        let bgColor = '#ffffff';
+
+        let box;
+
+        let shape = 'circle';
+
+        $(document).on('change', '#shape', function(){
+            shape = $(this).val().toLowerCase();
+        });
+
+        $(document).on('change', '#border-color', function(){
+            borderColor =$(this).val();
+        })
+
+        $(document).on('change', '#bg-color', function(){
+            bgColor =$(this).val();
+        })
+
+        $(document).on('mousedown', '.drawing' ,function(e){
+            leftStart = e.pageX;
+            topStart = e.pageY;
+            $('body .drawing').append(<div id="box-${sr}" class='${shape}' style="border-color:${borderColor}; background:${bgColor};left:${leftStart}px; top:${topStart}px"></div>);
+            box = $(#box-${sr});
+        });
+
+        $(document).on('mousemove', '.drawing', function(e){
+            // console.log(e);
+            if(box){
+            let width = e.pageX - leftStart;
+            let height = e.pageY - topStart;
+            let left;
+            let top;
+
+            if(width < 0){
+                width = Math.abs(width);
+                left = leftStart - width
+            }
+
+            if(height < 0){
+                height = Math.abs(height);
+                top = topStart - height
+            }
+
+            box.css({
+                width, 
+                height,
+                top,
+                left
+            });
+        }
+        })
+
+        $(document).on('mouseup', '.drawing', function(e){
+            sr++;
+            box = null;
+        })
+    </script>
+</body>
+</html>
+
+
+
+/***===****/
+
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <style>
+
+        .sidebar{
+            width: 300px;
+            height: 100vh;
+            background: #ccc;
+            box-shadow: 0 0 30px #000;
+            position: fixed;
+            top: 0;
+            left: -350px;
+            transition: ease-in-out 0.3s;
+        }
+
+        .menu-show-hide{
+            width: 10px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: red;
+        }
+
+        .menu-show-hide:hover ~ .sidebar{
+            left:0;
+        }
+
+        .sidebar:hover{
+            left: 0;
+        }
+    </style>
+</head>
+<body>
+
+    
+    <div class="menu-show-hide"></div>
+    <span></span>
+    <h1>jhgtfrds</h1>
+    <ul>
+        <li></li>
+    </ul>
+
+    <section>
+        <div class="sidebar">
+        <ul>
+            <li><a href=''>Dashboard</a></li>
+            <li><a href=''>Users</a></li>
+            <li><a href=''>Products</a></li>
+            <li><a href=''>Orders</a></li>
+            <li><a href=''>Delivery</a></li>
+            <li><a href=''>Items</a></li>
+            <li><a href=''>Returns</a></li>
+        </ul>
+    </div>
+</section>
+
+    
+
+    
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.22.2/dist/sweetalert2.all.min.js"></script>
+
+    <script>
+        // $(document).on('mouseover', '.menu-show-hide', function(){
+        //     $('.sidebar').css('left', 0);
+        // });
+
+        // $(document).on('mouseleave', '.sidebar', function(){
+        //     $('.sidebar').css('left', -350);
+        // });
+    </script>
+</body>
+</html>
+
+
+
+
+// 9 july

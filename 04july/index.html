@@ -1,0 +1,63 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+</head>
+<body>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th></th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td><input class="form-control"></td>
+                <td><button class="btn btn-primary delete">Delete</button></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <button id="new-row">Add New</button>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.22.2/dist/sweetalert2.all.min.js"></script>
+
+    <script>
+        $(document).on('click','#new-row', function(){
+            $('table tbody').append(`<tr>
+                <td>1</td>
+                <td><input class="form-control"></td>
+                <td><button class="btn btn-primary delete">Delete</button></td>
+            </tr>`);
+            sr();
+            
+        });
+
+        $(document).on('click','.delete', function(){
+            $(this).parents('tr').remove();
+            sr();
+        })
+
+        function sr(){
+            let rows = $('table tbody').children().length;
+
+            for(let i = 1; i <= rows; i++){
+                $(`table tbody tr:nth-child(${i}) td:first-child`).html(i)
+            }
+        }
+    </script>
+</body>
+</html>

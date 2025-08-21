@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HTML + JS</title>
+    <style>
+
+        .current{
+            background: #0f0;
+        }
+       
+    </style>
+</head>
+<body>
+
+    <table width="100%" border=""></table>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+
+        let R = 10;
+        let C = 10;
+        let rows = '';
+        for(let r = 1; r <= R; r++){
+            rows += '<tr>';
+            for(let c = 1; c <= C; c++){
+                rows += <td>R${r}, C${c}</td>;
+            }
+            rows += '</tr>';
+        }
+
+        $('table').html(rows);
+        let current = $('table tr:first-child td:first-child').addClass('current');
+
+        console.log(current);
+
+
+        $(document).on('keyup', function(e){
+            if(e.key == 'ArrowRight'){
+                current = current.removeClass('current').next().addClass('current');
+            }else if(e.key == 'ArrowLeft'){
+                current = current.removeClass('current').prev().addClass('current');
+            }else if(e.key == 'ArrowUp'){
+                
+            }else if(e.key == 'ArrowDown'){
+                  
+            }
+        });
+
+    </script>
+</body>
+</html>
+

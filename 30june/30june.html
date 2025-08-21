@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HTML + JS</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        .thumbnails img{
+            width: calc(100% / 9 - 20px);
+            margin: 10px;
+            box-sizing: border-box;
+        }
+
+        .main{
+            margin: auto;
+            width: 512px;
+        }
+
+        .current{
+            border:2px solid #000;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="main"></div>
+    <button id="prev">Prev</button>
+    <button id="next">Next</button>
+
+
+    <div class="thumbnails"></div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        let allSrc = '';
+        for(let i = 1; i <= 9; i++){
+            allSrc += `<img src='images/${i}.jpg'>`;
+
+            // setTimeout(function(){
+            //     $('.thumbnails').append(<img src='images/${i}.jpg'>);    
+            // }, i * 500);
+            
+        }
+
+        $('.thumbnails').html(allSrc);
+
+        $('.main').html(`<img src='${$('.thumbnails img:first-child').addClass('current').attr('src')}'>`);    
+        
+
+        let current = $('.current');
+        let mainImg = $('.main img');
+        let move = 0;
+        $(document).on('click','.thumbnails img:not(.current)', function(){
+            current.removeClass('current');
+            current = $(this).addClass('current');
+            let src = current.attr('src');
+            move = current.index();
+            // get attribute's value
+
+            $('.main img').fadeOut(300,function(){
+                mainImg.attr('src', src).fadeIn(300);
+                // set attribute's value
+            });
+        })
+
+        let itemsCount = $('.thumbnails').children().length - 1;
+        // console.log(itemsCount);
+        $(document).on('click','#next', function(){
+
+            if(move++ < itemsCount){
+                current = current.removeClass('current').next().addClass('current');
+                mainImg.attr('src', current.attr('src'))
+            }else{
+                current = current.removeClass('current').parent().find('img:first-child').addClass('current');
+                mainImg.attr('src', current.attr('src'))
+                move = 0;
+            }
+            
+        });
+
+        $(document).on('click','#prev', function(){
+            if(move-- > 0){
+                current = current.removeClass('current').prev().addClass('current');
+                mainImg.attr('src', current.attr('src'))
+            }else{
+                current = current.removeClass('current').parent().find('img:last-child').addClass('current');
+                mainImg.attr('src', current.attr('src'))
+                move = itemsCount;
+            }
+        });
+    </script>
+</body>
+</html>

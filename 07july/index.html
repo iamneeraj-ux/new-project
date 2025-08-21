@@ -1,0 +1,173 @@
+    <!-- <!doctype html>
+    <html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Bootstrap demo</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+        <style>
+            div{
+                border:2px solid #000;
+                box-sizing: border-box;
+                position: fixed;
+                border-radius: 100%;
+            }
+            
+        </style>
+    </head>
+    <body>
+          <label for="shapeSelect">Choose Shape:</label>
+  <select id="shapeSelect">
+    <option value="">Select...</option>
+    <option value="circle">Circle</option>
+    <option value="ractangle">Ractangle</option>
+    <option value="tringle">Tringle</option>
+  </select>
+
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.22.2/dist/sweetalert2.all.min.js"></script>
+
+        <script>
+            let leftStart;
+            let topStart;
+            let sr = 1;
+
+            let box;
+$('#shapeSelect').on('change', function() {
+     const shape = $(this).val(); 
+ 
+            if (shape == `circle`) {
+                $(document).on('mousedown',function(e){
+                    leftStart = e.pageX;
+                    topStart = e.pageY;
+                    $('body').append(`<div id="box-${sr}" style="left:${leftStart}px; top:${topStart}px"></div>`);
+                    box = $(`#box-${sr}`);
+                    console.log(x);
+                });
+
+                $(document).on('mousemove', function(e){
+                    // console.log(e);
+
+                    let width = e.pageX - leftStart;
+                    let height = e.pageY - topStart;
+                    let left;
+                    let top;
+
+                    if(width < 0){
+                        width = Math.abs(width);
+                        left = leftStart - width
+                    }
+
+                    if(height < 0){
+                        height = Math.abs(height);
+                        top = topStart - height
+                    }
+
+                    box.css({
+                        width, 
+                        height,
+                        top,
+                        left
+                    });
+                })
+
+                $(document).on('mouseup',function(e){
+                    sr++;
+                    box = null;
+                })
+
+                box.removeClass('ractangle tringle');  
+                box.addClass('circle');
+            }
+            
+               
+               
+                   
+            });
+
+        </script>
+    </body>
+    </html> -->
+
+
+    <!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Shape Selector with Class</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    .shape {
+      position: fixed;
+      border: 2px solid #000;
+      box-sizing: border-box;
+    }
+    .circle { border-radius: 50%; }
+    .rectangle { border-radius: 0; }
+    .triangle {
+      width: 0; height: 0;
+      border-left: 50px solid transparent;
+      border-right: 50px solid transparent;
+      border-bottom: 100px solid #000;
+    }
+  </style>
+</head>
+<body>
+  <label for="shapeSelect">Choose Shape:</label>
+  <select id="shapeSelect">
+    <option value="">Select...</option>
+    <option value="circle">Circle</option>
+    <option value="rectangle">Rectangle</option>
+    <option value="triangle">Triangle</option>
+  </select>
+
+  <script>
+    let leftStart, topStart, sr = 1, box;
+    let currentShape = '';
+
+    $('#shapeSelect').on('change', function(){
+      currentShape = $(this).val();
+    });
+
+    $(document).on('mousedown', function(e){
+      if (!currentShape) return;
+
+      leftStart = e.pageX;
+      topStart = e.pageY;
+      $('body').append(`<div id="box-${sr}" class="shape ${currentShape}" style="left:${leftStart}px; top:${topStart}px"></div>`);
+      box = $(`#box-${sr}`);
+    });
+
+    $(document).on('mousemove', function(e){
+      if (!box) return;
+
+      let w = e.pageX - leftStart;
+      let h = e.pageY - topStart;
+      let l = leftStart, t = topStart;
+
+      if (w < 0) { l = leftStart + w; w = -w; }
+      if (h < 0) { t = topStart + h; h = -h; }
+
+      if (currentShape === 'triangle') {
+        box.css({
+          left: l, top: t,
+          borderLeftWidth: w,
+          borderRightWidth: w,
+          borderBottomWidth: h,
+          width: 0, height: 0
+        });
+      } else {
+        box.css({ width: w, height: h, left: l, top: t });
+      }
+    });
+
+    $(document).on('mouseup', function(){
+      if (box) { sr++; box = null; }
+    });
+  </script>
+</body>
+</html>

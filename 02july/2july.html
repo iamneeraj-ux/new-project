@@ -1,0 +1,131 @@
+<!-- 
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HTML + JS</title>
+    <style> 
+        .current{
+            background: #0f0;
+        }
+       
+    </style>
+</head>
+<body>
+
+    <table width="100%" border=""></table>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+
+        let R = 10;
+        let C = 10;
+        let rows = '';
+        
+        for(let r = 1; r <= R; r++){
+            rows += '<tr>';
+            for(let c = 1; c <= C; c++){
+                rows += `<td>R${r}, C${c}</td>`;
+            }
+            rows += '</tr>';
+        }
+
+        $('table').html(rows);
+        let current = $('table tr:first-child td:first-child').addClass('current');  
+        let colIndex = current.index();
+
+        console.log(current);
+
+
+        $(document).on('keyup', function(e){
+            if(e.key == 'ArrowRight'){
+                current = current.removeClass('current').next().addClass('current');
+            }else if(e.key == 'ArrowLeft'){
+                current = current.removeClass('current').prev().addClass('current');
+            }else if(e.key == 'ArrowDown'){
+                current = current.removeClass('current').parent().next().find('td').eq(colIndex).addClass('current');
+            }else if(e.key == 'ArrowUp'){
+                current = current.removeClass('current').parent().prev().find('td').eq(colIndex).addClass('current');
+            }
+        });
+
+    </script>
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arrow Key Table Navigation with Wrapping</title>
+    <style>
+        .current {
+            background: #0f0;
+        }
+    </style>
+</head>
+<body>
+    <table width="100%" border="1"></table>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        let R = 10;
+        let C = 10;
+        let rows = '';
+
+        for (let r = 1; r <= R; r++) {
+            rows += '<tr>';
+            for (let c = 1; c <= C; c++) {
+                rows += `<td>R${r}, C${c}</td>`;
+            }
+            rows += '</tr>';
+        }
+
+        $('table').html(rows);
+
+        let current = $('table tr:first-child td:first-child').addClass('current');
+
+        $(document).on('keyup', function (e) {
+            let colIndex = current.index();
+            let row = current.parent();
+            let newCell;
+
+            if (e.key === 'ArrowRight') {
+                if (colIndex < C - 1) {
+                    newCell = current.next();
+                } else if (row.next().length) {
+                    newCell = row.next().find('td').eq(0);
+                }
+            } else if (e.key === 'ArrowLeft') {
+                if (colIndex > 0) {
+                    newCell = current.prev();
+                } else if (row.prev().length) {
+                    newCell = row.prev().find('td').eq(C - 1);
+                }
+            } else if (e.key === 'ArrowDown') {
+                if (row.next().length) {
+                    newCell = row.next().find('td').eq(colIndex);
+                } else if (colIndex < C - 1) {
+                    // move to first row, next column
+                    newCell = $('table tr').first().find('td').eq(colIndex + 1);
+                }
+            } else if (e.key === 'ArrowUp') {
+                if (row.prev().length) {
+                    newCell = row.prev().find('td').eq(colIndex);
+                } else if (colIndex > 0) {
+                    // move to last row, previous column
+                    newCell = $('table tr').last().find('td').eq(colIndex - 1);
+                }
+            }
+
+            if (newCell && newCell.length) {
+                current.removeClass('current');
+                current = newCell.addClass('current');
+            }
+        });
+    </script>
+</body>
+</html>
